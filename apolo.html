@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Letter For Keyla 🤍</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deskBg: '#2B1B12',
+                        paperBg: '#FFFDF8',
+                        charcoal: '#2B2B2B',
+                        accentMaroon: '#7A1F1F',
+                        goldPrimary: '#D4AF37',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        display: ['Cinzel', 'serif'],
+                        cursive: ['Great Vibes', 'cursive'],
+                        sans: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts & Icon Packs -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* LUXURY DESK ENVIRONMENT */
+        body {
+            background-color: var(--deskBg);
+            color: var(--charcoal);
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .desk-surface {
+            background-color: #26160d;
+            background-image: 
+                radial-gradient(circle at 50% 20%, rgba(255, 220, 180, 0.15) 0%, transparent 60%),
+                linear-gradient(to right, rgba(0,0,0,0.15) 1px, transparent 1px);
+            background-size: 100% 100%, 120px 100%;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* SUNLIGHT EFFECT */
+        .sunlight-beam {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 240, 200, 0.08) 0%, rgba(255, 240, 200, 0) 50%);
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* REALISTIC HORIZONTAL PAPER FOLD CREASES */
+        .folded-paper {
+            background: linear-gradient(to bottom, 
+                #FFFDF8 0%, #FFFDF8 30%, 
+                #f3ede5 31%, #FFFDF8 33%, 
+                #FFFDF8 66%, #f3ede5 67%, 
+                #FFFDF8 69%, #FFFDF8 100%);
+            box-shadow: 
+                0 0 0 1px rgba(0,0,0,0.05),
+                0 10px 30px rgba(0,0,0,0.15),
+                0 30px 60px rgba(0,0,0,0.1);
+        }
+
+        /* FLOATING ENVELOPE STYLES */
+        .envelope-wrapper {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            background: #FAF8F5;
+            border-radius: 4px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-left: 158px solid transparent;
+            border-right: 158px solid transparent;
+            border-top: 100px solid #EAE5D8;
+            transform-origin: top;
+            transition: transform 0.6s ease;
+            z-index: 3;
+        }
+
+        .envelope-wrapper.opened .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-front {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 158px solid #E4DFD0;
+            border-right: 158px solid #E4DFD0;
+            border-bottom: 115px solid #FAF8F5;
+            border-radius: 0 0 4px 4px;
+            z-index: 2;
+        }
+
+        /* 3D WAX SEAL WITH CRACK STYLES */
+        .wax-seal-wrapper {
+            position: absolute;
+            top: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 48px;
+            height: 48px;
+            z-index: 4;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .wax-seal-wrapper:hover {
+            transform: translateX(-50%) scale(1.05);
+        }
+
+        .wax-seal-half {
+            position: absolute;
+            top: 0;
+            width: 24px;
+            height: 48px;
+            background: radial-gradient(circle, #8C1C24 0%, #4D090E 100%);
+            border: 1px solid var(--gold-primary);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+            transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.5s;
+        }
+
+        .wax-seal-left {
+            left: 0;
+            border-radius: 48px 0 0 48px;
+            border-right: none;
+            transform-origin: right center;
+        }
+
+        .wax-seal-right {
+            right: 0;
+            border-radius: 0 48px 48px 0;
+            border-left: none;
+            transform-origin: left center;
+        }
+
+        .wax-seal-wrapper.broken .wax-seal-left {
+            transform: rotate(-35deg) translate(-25px, -10px);
+            opacity: 0;
+        }
+        .wax-seal-wrapper.broken .wax-seal-right {
+            transform: rotate(35deg) translate(25px, -10px);
+            opacity: 0;
+        }
+
+        /* EMBOSSED K CHARACTER ON SEAL */
+        .seal-letter {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--gold-primary);
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: bold;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+        .wax-seal-wrapper.broken .seal-letter {
+            opacity: 0;
+        }
+
+        /* WAX SEAL CRACK SHAKE EFFECT */
+        @keyframes seal-shake {
+            0%, 100% { transform: translateX(-50%) rotate(0); }
+            20%, 60% { transform: translateX(-52%) rotate(-2deg); }
+            40%, 80% { transform: translateX(-48%) rotate(2deg); }
+        }
+        .seal-shaking {
+            animation: seal-shake 0.3s ease infinite;
+        }
+
+        /* SLIDE PAPER OUT OF ENVELOPE */
+        .envelope-letter {
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            right: 15px;
+            background-color: var(--paperBg);
+            padding: 20px;
+            border-radius: 2px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+            transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+            z-index: 1;
+            transform: translateY(0);
+            height: 140px;
+            overflow: hidden;
+            border: 1px solid #ECE6DA;
+        }
+
+        .envelope-wrapper.opened .envelope-letter {
+            transform: translateY(-170px);
+            z-index: 4;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* ENVELOPE FLOATING MOTION */
+        .float-gentle {
+            animation: floatGentle 4s ease-in-out infinite alternate;
+        }
+        @keyframes floatGentle {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-12px); }
+        }
+
+        /* IMPACT AND INK REACTION OF MAROON STAMP */
+        @keyframes stamp-drop {
+            0% { transform: scale(3) rotate(-15deg); opacity: 0; }
+            70% { transform: scale(0.95) rotate(-5deg); opacity: 0.9; }
+            100% { transform: scale(1) rotate(-8deg); opacity: 1; }
+        }
+        .stamp-applied {
+            animation: stamp-drop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.15) forwards;
+        }
+
+        /* SYSTEM WORKSPACE TRANSITION */
+        #museum-core {
+            opacity: 0;
+            display: none;
+            transition: opacity 1.5s ease-in-out;
+        }
+        #museum-core.reveal {
+            display: flex;
+            opacity: 1;
+        }
+
+        /* FLOATING MUSIC CONTROLLER STYLE */
+        #music-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(255, 253, 248, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #FAF8F5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 3000;
+            transition: all 0.3s ease;
+        }
+        #music-btn:hover {
+            transform: scale(1.1);
+            border-color: var(--gold-primary);
+            color: var(--gold-primary);
+        }
+        #music-btn.playing i {
+            animation: rotate-disc 4s linear infinite;
+            color: var(--gold-primary);
+        }
+        @keyframes rotate-disc {
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="selection:bg-accentMaroon selection:text-white">
+
+    <!-- AMBIENT COSMIC PARTICLES (Dust specs) -->
+    <canvas id="ambient-dust" class="fixed inset-0 w-full h-full z-10 pointer-events-none"></canvas>
+
+    <!-- FLOATING MUSIC CONTROLLER (Dimunculkan otomatis setelah surat dibuka) -->
+    <button id="music-btn" class="hidden">
+        <i class="fa-solid fa-music"></i>
+    </button>
+    <audio id="bg-music" loop>
+        <!-- Memanggil file lagu lokal music.mp3 di folder yang sama -->
+        <source src="music/iris.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="desk-surface min-h-screen flex items-center justify-center overflow-hidden">
+        
+        <!-- SUNLIGHT LIGHT RAY OVERLAY -->
+        <div class="sunlight-beam"></div>
+
+        <!-- =========================================
+             SECTION 1 — INTRO (Luxury Envelope)
+             ========================================= -->
+        <section id="intro-screen" class="w-full h-screen flex flex-col items-center justify-center px-6 relative z-20">
+            <div class="max-w-md mx-auto text-center flex flex-col items-center">
+                
+                <!-- Floating Envelope -->
+                <div class="envelope-wrapper float-gentle mb-12" id="royal-envelope">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-front"></div>
+                    
+                    <!-- Wax Seal with Embossed K -->
+                    <div class="wax-seal-wrapper" id="wax-seal-btn">
+                        <div class="wax-seal-half wax-seal-left"></div>
+                        <div class="wax-seal-half wax-seal-right"></div>
+                        <div class="seal-letter">K</div>
+                    </div>
+
+                    <!-- Inner Letter -->
+                    <div class="envelope-letter flex flex-col justify-between text-left">
+                        <div class="border-b border-neutral-300/60 pb-2 mb-2">
+                            <h4 class="font-['Cinzel'] text-xs font-bold text-accentMaroon">To: Keyla</h4>
+                        </div>
+                        <p class="font-cursive text-neutral-800 text-lg leading-tight">
+                            Membuka pesan kurator...
+                        </p>
+                        <div class="text-right text-[10px] text-neutral-400 font-serif italic">- KYY</div>
+                    </div>
+                </div>
+
+                <h1 class="font-display text-sm tracking-[5px] text-[#A69B8A] uppercase mb-1">A Sincere Narrative</h1>
+                <p class="font-serif italic text-[#CFC2B1] text-xs uppercase tracking-widest mb-10">Unfolding a silent message.</p>
+
+                <button id="open-btn" class="bg-gradient-to-r from-accentMaroon to-[#5c1313] hover:from-[#5c1313] hover:to-accentMaroon text-white font-['Cinzel'] px-12 py-4 rounded tracking-widest uppercase text-xs transition-all duration-300 shadow-[0_10px_30px_rgba(122,31,31,0.3)] border border-goldPrimary/30">
+                    Open Letter <i class="fa-solid fa-envelope ml-2"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================
+             SECTION 2, 3 & 4 — THE APOLOGY LETTER & STAMP
+             ========================================= -->
+        <div id="museum-core" class="w-full min-h-screen py-24 flex-col items-center justify-center relative z-20 px-6">
+            <div class="container mx-auto max-w-2xl relative">
+                
+                <!-- Large Folded Parchment Paper Card -->
+                <div class="folded-paper bg-paperBg rounded-sm p-10 md:p-16 text-charcoal border border-[#EAE3D4] relative flex flex-col gap-6">
+                    
+                    <!-- Act II Decorative Curator Line -->
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-accentMaroon to-transparent"></div>
+
+                    <!-- TOP CENTER TITLE -->
+                    <div class="text-center border-b border-neutral-200 pb-6 mb-4">
+                        <h2 class="font-display text-lg tracking-[4px] text-accentMaroon font-bold">SURAT PERMOHONAN MAAF</h2>
+                        <p class="font-sans text-[10px] text-neutral-400 tracking-[3px] uppercase mt-1">Sincere Narrative</p>
+                    </div>
+
+                    <!-- SALUTATION -->
+                    <p class="font-serif text-lg font-bold text-[#1A1A1A]">Untuk Keyla,</p>
+
+                    <!-- APOLOGY LETTER CONTENT (Sincere and Emotional) -->
+                    <div class="font-serif text-base md:text-lg leading-relaxed text-neutral-800 flex flex-col gap-6 font-light">
+                        <p>melalui surat ini, aku ingin menyampaikan permohonan maaf yang sebesar besarnya atas kesalahan yang telah aku lakukan. aku menyadari bahwa tindakanku mengambil tangkapan layar saat kita sedang melakukan panggilan video tanpa mempertimbangkan perasaan, kenyamanan, dan privasimu merupakan sebuah kesalahan yang tidak seharusnya terjadi.</p><p>aku memahami bahwa setiap orang memiliki batasan privasi yang harus dihormati, dan dalam hal ini aku gagal menjaga kepercayaan yang telah kamu berikan kepadaku. aku tidak ingin mencari alasan ataupun membela diri atas apa yang telah terjadi. aku sepenuhnya mengakui bahwa tindakanku keliru dan aku bertanggung jawab atas rasa tidak nyaman, kecewa, maupun sakit hati yang mungkin kamu rasakan karenanya.</p><p>aku ingin kamu mengetahui bahwa aku sama sekali tidak memiliki niat untuk merendahkan, menyakiti, ataupun membuatmu merasa tidak dihargai. namun aku juga memahami bahwa niat baik tidak menghapus dampak dari sebuah tindakan. oleh karena itu, aku benar benar menyesali apa yang telah aku lakukan dan memohon maaf dengan tulus dari hati yang paling dalam.</p><p>aku juga ingin menyampaikan satu hal yang penting. setelah kejadian itu, aku memilih untuk jujur kepadamu dan tidak menyembunyikan apa yang telah aku lakukan. aku menyadari bahwa kejujuranku tidak menghapus kesalahan yang sudah terjadi, dan aku tidak pernah menganggap bahwa dengan berkata jujur aku menjadi benar. aku hanya tidak ingin menutup nutupi ataupun berbohong kepadamu, karena aku menghargai hubungan dan kepercayaan yang ada di antara kita.</p><p>kepercayaan adalah hal yang sangat berharga bagiku. karena itu, aku berjanji akan menjadikan kejadian ini sebagai pelajaran untuk menjadi pribadi yang lebih baik, lebih bijaksana, dan lebih menghargai privasi serta kenyamananmu. aku tidak ingin mengulangi kesalahan yang sama, dan aku ingin membuktikan melalui tindakan bahwa aku sungguh sungguh belajar dari kejadian ini.</p><p>aku memahami apabila kamu membutuhkan waktu untuk memproses perasaanmu. aku juga memahami apabila rasa kecewa itu tidak bisa hilang begitu saja. namun aku berharap kamu dapat melihat ketulusanku dalam meminta maaf dan keseriusanku untuk memperbaiki diri.</p><p>sekali lagi, aku memohon maaf atas kesalahan yang telah aku lakukan. terima kasih karena telah meluangkan waktu untuk membaca surat ini. aku berharap suatu hari nanti kamu dapat melihat bahwa permintaan maaf ini bukan sekadar rangkaian kata kata, melainkan bentuk penyesalan yang sungguh sungguh dan niat yang tulus untuk berubah menjadi lebih baik :c</p>
+                    </div>
+
+                    <!-- SECTION 3 — SIGNATURE (Dengan Tulus, KYY) -->
+                    <div id="signature-block" class="mt-8 border-t border-neutral-200 pt-6 flex flex-col items-end opacity-0 transition-opacity duration-1000">
+                        <p class="font-serif text-xs text-neutral-400 italic mb-1">Dengan tulus,</p>
+                        <p class="font-cursive text-4xl text-accentMaroon h-12 select-none">KYY</p>
+                    </div>
+
+                    <!-- SECTION 4 — OFFICIAL WAX STAMP -->
+                    <div id="official-stamp" class="absolute bottom-16 left-12 w-28 h-28 hidden opacity-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_4px_8px_rgba(0,0,0,0.2)]">
+                            <!-- Maroon stamped wax seal style -->
+                            <circle cx="50" cy="50" r="40" fill="none" stroke="#7A1F1F" stroke-width="4" stroke-dasharray="3,3"/>
+                            <circle cx="50" cy="50" r="34" fill="none" stroke="#7A1F1F" stroke-width="1.5"/>
+                            <text x="50" y="44" fill="#7A1F1F" font-family="'Cinzel', serif" font-size="6.5" font-weight="bold" text-anchor="middle" letter-spacing="1">SINCERELY</text>
+                            <text x="50" y="62" fill="#7A1F1F" font-family="'Cinzel', serif" font-size="6.5" font-weight="bold" text-anchor="middle" letter-spacing="1">APOLOGIZING</text>
+                            <path d="M50,48 Q47,52 50,55 Q53,52 50,48 Z" fill="#7A1F1F"/>
+                        </svg>
+                    </div>
+
+                </div>
+
+                <!-- =========================================
+                     SECTION 5 — FINAL MOMENT
+                     ========================================= -->
+                <div id="final-moment" class="mt-16 text-center opacity-0 transition-opacity duration-[1.5s]">
+                    <h3 class="font-display text-softwhite text-lg tracking-[4px] glow-gold mb-2">Thank you for reading.</h3>
+                    <p class="font-serif italic text-[#CFC2B1] text-xs tracking-widest">Made sincerely by KYY.</p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT EXHBITIONS ENGINE (Aman, Tanpa Bugs & Responsif HP) -->
+    <script>
+        const skyCanvas = document.getElementById('ambient-dust');
+        const ctx = skyCanvas ? skyCanvas.getContext('2d') : null;
+
+        const openBtn = document.getElementById('open-btn');
+        const introScreen = document.getElementById('intro-screen');
+        const museumCore = document.getElementById('museum-core');
+        const waxSealBtn = document.getElementById('wax-seal-btn');
+        const royalEnvelope = document.getElementById('royal-envelope');
+        const signatureBlock = document.getElementById('signature-block');
+        const officialStamp = document.getElementById('official-stamp');
+        const finalMoment = document.getElementById('final-moment');
+        const music = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-btn');
+
+        let isOpened = false;
+        let musicStarted = false;
+        const DEFAULT_VOLUME = 0.35;
+
+        // 1. DUST PARTICLES ENGINE (Realistis & Ringan)
+        let dustParticles = [];
+        function resizeCanvas() {
+            if (!skyCanvas) return;
+            skyCanvas.width = window.innerWidth;
+            skyCanvas.height = window.innerHeight;
+            initDust();
+        }
+
+        function initDust() {
+            if (!skyCanvas) return;
+            dustParticles = [];
+            const count = window.innerWidth < 768 ? 30 : 70;
+            for (let i = 0; i < count; i++) {
+                dustParticles.push({
+                    x: Math.random() * skyCanvas.width,
+                    y: Math.random() * skyCanvas.height,
+                    radius: Math.random() * 1.5 + 0.5,
+                    opacity: Math.random() * 0.4 + 0.1,
+                    speedX: (Math.random() * 0.15 - 0.075),
+                    speedY: -(Math.random() * 0.2 + 0.05),
+                    twinkle: Math.random() * 0.005
+                });
+            }
+        }
+
+        function drawDust() {
+            if (!skyCanvas || !ctx) return;
+            ctx.clearRect(0, 0, skyCanvas.width, skyCanvas.height);
+            
+            dustParticles.forEach(particle => {
+                ctx.beginPath();
+                ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 230, 180, ${particle.opacity})`;
+                ctx.fill();
+
+                // Slow Brownian Drift
+                particle.x += particle.speedX;
+                particle.y += particle.speedY;
+
+                // Loop particles on edge boundaries
+                if (particle.y < -10) {
+                    particle.y = skyCanvas.height + 10;
+                    particle.x = Math.random() * skyCanvas.width;
+                }
+                if (particle.x < -10 || particle.x > skyCanvas.width + 10) {
+                    particle.x = Math.random() * skyCanvas.width;
+                }
+            });
+
+            requestAnimationFrame(drawDust);
+        }
+
+        // 2. BACKGROUND MUSIC SYSTEM
+        function startMusic() {
+            if (music && !musicStarted) {
+                fadeInAudio(music, DEFAULT_VOLUME, 3000);
+                musicStarted = true;
+                if (musicBtn) {
+                    musicBtn.classList.remove('hidden');
+                    musicBtn.classList.add('playing');
+                }
+            }
+        }
+
+        function toggleMusic() {
+            if (!music || !musicBtn) return;
+            if (music.paused) {
+                music.play().then(() => {
+                    musicBtn.classList.add('playing');
+                });
+            } else {
+                music.pause();
+                musicBtn.classList.remove('playing');
+            }
+        }
+
+        // FADE AUDIO IN
+        function fadeInAudio(audio, targetVolume, durationMs) {
+            audio.volume = 0;
+            audio.play();
+            const interval = 50;
+            const step = targetVolume / (durationMs / interval);
+            const fade = setInterval(() => {
+                if (audio.volume < targetVolume) {
+                    audio.volume = Math.min(targetVolume, audio.volume + step);
+                } else {
+                    clearInterval(fade);
+                }
+            }, interval);
+        }
+
+        // 3. ENVELOPE OPENING GATEWAY SEQUENCES (Shake, Crack, Rise, Zoom transition, Music)
+        function triggerEnvelopeReveal() {
+            if (isOpened) return;
+            isOpened = true;
+
+            if (waxSealBtn && royalEnvelope) {
+                // Step 1: Seal shakes to simulate tension
+                waxSealBtn.classList.add('seal-shaking');
+
+                // Mulai mainkan musik dengan efek fade-in halus saat tombol open ditekan
+                startMusic();
+
+                setTimeout(() => {
+                    waxSealBtn.classList.remove('seal-shaking');
+                    // Step 2: Seal cracks open
+                    waxSealBtn.classList.add('broken');
+                    
+                    setTimeout(() => {
+                        // Step 3: Top flap swings up
+                        royalEnvelope.classList.add('opened');
+
+                        // Step 4: Letters rising out, camera transitions
+                        setTimeout(() => {
+                            // Fade out intro Screen and reveal letter cardboard
+                            if (introScreen && museumCore) {
+                                introScreen.style.transition = "opacity 1.2s ease-in-out, transform 1.2s ease-in-out";
+                                introScreen.style.opacity = "0";
+                                introScreen.style.transform = "scale(0.85)";
+
+                                setTimeout(() => {
+                                    introScreen.style.display = "none";
+                                    museumCore.classList.add('reveal');
+                                    document.body.style.overflowY = "auto";
+                                    
+                                    // Trigger Letter reveals
+                                    triggerLetterRevealSequence();
+                                }, 1200);
+                            }
+                        }, 1200);
+                    }, 600);
+                }, 1000);
+            }
+        }
+
+        // 4. INTERNAL APOLOGY LETTER REVEALS
+        function triggerLetterRevealSequence() {
+            // Smooth scroll down to letter target
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Step 1: Signature fades in
+            setTimeout(() => {
+                if (signatureBlock) {
+                    signatureBlock.classList.replace('opacity-0', 'opacity-100');
+                }
+
+                // Step 2: Seal Stamp Falls onto Paper
+                setTimeout(() => {
+                    if (officialStamp) {
+                        officialStamp.classList.remove('hidden');
+                        officialStamp.classList.add('stamp-applied');
+                        
+                        // Paper impact rumble reaction
+                        setTimeout(() => {
+                            document.querySelector('.folded-paper').style.transform = "translateY(2px)";
+                            setTimeout(() => {
+                                document.querySelector('.folded-paper').style.transform = "translateY(0)";
+                            }, 100);
+
+                            // Step 3: Final moment cards reveal
+                            setTimeout(() => {
+                                if (finalMoment) {
+                                    finalMoment.classList.replace('opacity-0', 'opacity-100');
+                                }
+                            }, 1000);
+                        }, 250);
+                    }
+                }, 1500);
+            }, 2500);
+        }
+
+        // BIND EVENT TRIGGERS
+        if (openBtn) {
+            openBtn.addEventListener('click', triggerEnvelopeReveal);
+        }
+
+        if (waxSealBtn) {
+            waxSealBtn.addEventListener('click', triggerEnvelopeReveal);
+        }
+
+        if (musicBtn) {
+            musicBtn.addEventListener('click', toggleMusic);
+        }
+
+        // INITIALISATION ENGINE
+        function initBindings() {
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+            drawDust();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initBindings);
+        } else {
+            initBindings();
+        }
+    </script>
+</body>
+</html>
